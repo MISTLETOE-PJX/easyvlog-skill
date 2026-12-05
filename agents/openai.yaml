@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasyVlog"
+  short_description: "在本地分析视频素材并剪辑 Vlog、口播和演示视频"
+  default_prompt: "使用 $easyvlog 根据我的素材和要求，在本地制作视频。"
