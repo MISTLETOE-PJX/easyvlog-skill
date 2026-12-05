@@ -3,7 +3,7 @@
 这些脚本是可组合的工具，不是自动理解全部素材的剪辑师。先运行 `python scripts/<脚本名> --help`。需要 Python 和 FFmpeg/ffprobe；方案分析、节拍和跟踪需要本地 OpenCV、NumPy 或 Librosa。缺失时检查现有环境，再按用户要求确定安装方案。可用 `--ffmpeg`、`--ffprobe` 传入程序绝对路径；输入输出使用独立文件。
 
 - `plan.py --inputs 视频.mp4 --transcript 字幕.srt --music 配乐.mp3 --output 方案.json`：只读素材属性，抽样亮度/清晰度与差异，检测音乐节拍，将字幕分句及较长间隔列为候选。`--mode talking|vlog|product|beat` 指定类型；自动判断只有有限线索，不确定时返回 `unknown` 或提示需确认。
-- `transcribe.py --input 视频.mp4 --model 已下载模型.pt --output 候选字幕.srt`：通过本地已安装的 OpenAI Whisper 和指定的本地权重生成字幕；不自动下载权重。方言和专有名词必须检查。
+- `transcribe.py --input 视频.mp4 --model 已下载模型.pt --output 候选字幕.srt`：通过本地已安装的 OpenAI Whisper 和指定的本地权重生成短句 SRT、带词时间的 JSON 和动态 ASS；不自动下载权重，不覆盖已有字幕。识别内容及词级时间均为模型估计，方言和专有名词必须检查。
 - `remove_pauses.py --input 原声口播.mp4 --output 粗剪.mp4`：按音频静音指标缩短长停顿，输出保留和删除区间的 JSON。应在添加背景音乐前处理；静音不等于无动作或无意义，必须检查，不适合盲剪操作演示。剪后重新生成或对齐字幕。
 - `easyvlog.py --input 视频.mp4 --output 成片.mp4 --subtitles 字幕.srt --music 配乐.mp3 --title 标题 --end-title 片尾 --keyword 关键词 --motion --duck --auto-contrast`：字幕重排、重点词颜色、字幕缩放淡入、片头片尾、轻微中心推拉、基础调色和人声触发的音乐避让；`--denoise`、`--voice-normalize` 按需启用，`--sfx 音频 --sfx-at 秒数` 添加音效，`--vignette --grain 3` 添加暗角和轻微颗粒。字幕重分段的时间是按文字长度估算，`--karaoke` 的逐字时间也只是估算；均需听审。`--keyword` 可重复使用；同时指定 `--karaoke` 时优先关键词效果。
 - `assemble.py --inputs 镜头1.mp4 镜头2.mp4 --output 成片.mp4 --music 配乐.mp3 --beat-sync --transition fade`：多个片段使用交叉淡化并混合原声、音乐。其他转场：`smoothleft`、`smoothright`、`wipeleft`、`wiperight`、`slideleft`、`slideright`、`fadeblack`、`fadewhite`。`--beat-sync` 需要 Librosa，实际成功对齐的转场起点由 JSON 输出列出。按片段顺序截取开头，需先依据内容准备镜头，不负责语义筛选。
@@ -14,4 +14,6 @@
 
 用户允许参考影视飓风素材库时，可从 https://www.ysjf.com/materialLibrary 查看；只使用具体条目实际授予的权限，不把整站素材都默认为可商用或可再分发，不把账户授权文件、下载素材上传到公共仓库。需要登录或指定授权时请用户自行处理；不进行绕过。
 
-字幕文字颜色可根据字幕区域抽样的总体亮度选深或浅色并加描边，无法保证每一帧可读。当前字幕和视觉效果均烘焙到 MP4，SRT 另存；不能声称它们是 CapCut 中可单独编辑的轨道。转场不包含自动遮挡分割；局部放大跟随、精确逐字对齐、智能识别主体及语义级自动剪辑尚未验证。短句重排、动作连续、人声混音、目标跟踪和转场观感须人工复核。
+字幕文字颜色可根据字幕区域抽样的总体亮度选深或浅色并加描边，无法保证每一帧可读。当前字幕和视觉效果均烘焙到 MP4，SRT 另存；不能声称它们是 CapCut 中可单独编辑的轨道。转场不包含自动遮挡分割；局部放大跟随、精确逐字对齐、可靠语义级自动剪辑尚未验证。短句重排、动作连续、人声混音、目标跟踪和转场观感须人工复核。
+
+本地桌面版可额外生成剪辑方案和技术质检报告，并可通过已安装的离线视觉模型对抽样画面做辅助分析；其模型评分未经校准，不能独立决定删片。桌面版运行环境和模型不包含在该 Skill 仓库中，使用前须检查本机是否完整安装。
