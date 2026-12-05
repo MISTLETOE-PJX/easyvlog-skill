@@ -7,7 +7,7 @@
 - `remove_pauses.py --input 原声口播.mp4 --output 粗剪.mp4`：按音频静音指标缩短长停顿，输出保留和删除区间的 JSON。应在添加背景音乐前处理；静音不等于无动作或无意义，必须检查，不适合盲剪操作演示。剪后重新生成或对齐字幕。
 - `easyvlog.py --input 视频.mp4 --output 成片.mp4 --subtitles 字幕.srt --music 配乐.mp3 --title 标题 --end-title 片尾 --keyword 关键词 --motion --duck --auto-contrast`：字幕重排、重点词颜色、字幕缩放淡入、片头片尾、轻微中心推拉、基础调色和人声触发的音乐避让；`--denoise`、`--voice-normalize` 按需启用，`--sfx 音频 --sfx-at 秒数` 添加音效，`--vignette --grain 3` 添加暗角和轻微颗粒。字幕重分段的时间是按文字长度估算，`--karaoke` 的逐字时间也只是估算；均需听审。`--keyword` 可重复使用；同时指定 `--karaoke` 时优先关键词效果。
 - `assemble.py --inputs 镜头1.mp4 镜头2.mp4 --output 成片.mp4 --music 配乐.mp3 --beat-sync --transition fade`：多个片段使用交叉淡化并混合原声、音乐。其他转场：`smoothleft`、`smoothright`、`wipeleft`、`wiperight`、`slideleft`、`slideright`、`fadeblack`、`fadewhite`。`--beat-sync` 需要 Librosa，实际成功对齐的转场起点由 JSON 输出列出。按片段顺序截取开头，需先依据内容准备镜头，不负责语义筛选。
-- `track_label.py --input 视频.mp4 --output 标注.mp4 --rect x,y,宽,高 --label 名称 --duration 8`：用本地光流跟踪人工指定区域，叠加框和标注。跟踪不保证识别的是目标，可能漂移、遮挡失效；数值成功率不等于视觉准确率，必须复看。
+- `track_label.py --input 视频.mp4 --output 标注.mp4 --rect x,y,宽,高 --label 名称 --duration 8`：用本地光流跟踪人工指定区域，默认显示轻量半透明标签和细引导线，不绘制跟踪框。跟踪不保证识别的是目标，可能漂移、遮挡失效；数值成功率不等于视觉准确率，必须复看。只有确实需要解释画面时才加标注，并根据主体与背景调整位置与色彩。
 - `retime.py --input 视频.mp4 --output 成片.mp4 --speed 1.2`：恒定变速并尝试保持音高。支持 0.5–2 倍；语音和动作是否适合加速须按内容判断。
 
 `assemble.py` 还支持 JPEG、PNG、BMP、WebP 图片作为静态镜头；图片默认按 `--seconds-per-shot` 显示。
