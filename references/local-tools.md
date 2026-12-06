@@ -1,5 +1,9 @@
 # 本地工具
 
+- `scripts/vendor/video-teardown/teardown.py 参考视频.mp4 -o 新目录 --frame-width 640 --frames-per-shot 1` 生成镜头和节奏候选、`manifest.json`、时间线以及关键帧拼图。需要 Python 内的 NumPy 和 Pillow，FFmpeg 及 ffprobe 放在当前进程 PATH。上游 [RomanSlack/video-teardown](https://github.com/RomanSlack/video-teardown/tree/b044873ac0e9e0024898a5e865f78cacda8c9c80) 按 MIT 许可证原样收录脚本，版权及许可在其目录内。报告会包含本机路径、画面和可能的音频，请留在本机。边界可能包括运镜和叠化，需要对照时间线复核；脚本默认会把长镜头再分节拍段。
+- `scripts/cover.py --video 成片.mp4 --output 新封面.png --title 标题 --subtitle 副标题` 用成片的实际画面生成 1920×1080 PNG，支持 `--at` 指定秒数。需要 NumPy、Pillow、FFmpeg 和 ffprobe，默认使用 Windows 微软雅黑。可以通过 `--font` 指定另一款本地中文字体。用脸和主体位置复核封面选帧，必要时换帧。
+- `scripts/review_speech.py --words 本地词时间.words.json --output 口播审核.json` 标注词时间空档、低置信度和邻近重复词候选。检查原声和画面后再取舍，工具不会替用户删除片段。
+
 这些脚本是可组合的工具，不是自动理解全部素材的剪辑师。先运行 `python scripts/<脚本名> --help`。需要 Python 和 FFmpeg/ffprobe；方案分析、节拍和跟踪需要本地 OpenCV、NumPy 或 Librosa。缺失时检查现有环境，再按用户要求确定安装方案。可用 `--ffmpeg`、`--ffprobe` 传入程序绝对路径；输入输出使用独立文件。
 
 - `plan.py --inputs 视频.mp4 --transcript 字幕.srt --music 配乐.mp3 --output 方案.json`：只读素材属性，抽样亮度/清晰度与差异，检测音乐节拍，将字幕分句及较长间隔列为候选。`--mode talking|vlog|product|beat` 指定类型；自动判断只有有限线索，不确定时返回 `unknown` 或提示需确认。
